@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "querynest-cli"
+version = "2.0.3"
+description = "FAISS-first RAG CLI for documents and web pages"
+readme = "README.md"
+license = { file = "LICENSE" }
+keywords = ["rag", "faiss", "llm", "cli", "ai", "langchain"]
+
+authors = [
+  { name = "Divyansh Sharma" }
+]
+
+requires-python = ">=3.10"
+
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries",
+]
+
+dependencies = [
+  "langchain>=0.3,<0.4",
+  "langchain-core>=0.3,<0.4",
+  "langchain-community>=0.3,<0.4",
+  "langchain-text-splitters>=0.3,<0.4",
+  "langchain-google-genai>=2.0,<3.0",
+  "google-generativeai>=0.8,<1.0",
+  "python-dotenv>=1.0",
+  "faiss-cpu>=1.7.4,<2.0",
+  "tiktoken>=0.6",
+  "pydantic>=2.5,<3.0",
+  "pypdf>=6.14.2",  # floor for CVE-2026-59935 / CVE-2026-59936 (DoS via malformed inline images)
+  "requests>=2.31",
+  "urllib3>=2.7.0",  # transitive via requests; floor for CVE-2026-44432 (decompression-bomb DoS)
+  "beautifulsoup4>=4.12",
+  "readability-lxml>=0.8",
+  "lxml>=5.0",
+  "lxml-html-clean>=0.1",
+  "tqdm>=4.66",
+  "typer>=0.12",
+  "rich>=13.7",
+  "litellm==1.106.2",  # exact pin: 1.107.0 was compromised (supply-chain); 1.106.2 is also past the floor for CVE-2026-49468 / CVE-2026-59822
+  "langchain-litellm>=0.1",
+  "cryptography>=50.0.0",  # transitive (via google-auth/grpc); floor for CVE-2026-69249 / CVE-2026-69247
+]
+
+[project.scripts]
+querynest = "querynest.cli.main:main"
+
+[dependency-groups]
+dev = [
+  "pyinstaller>=6.10,<7.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
